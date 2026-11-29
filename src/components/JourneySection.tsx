@@ -1,0 +1,149 @@
+import React from 'react';
+import { Briefcase, GraduationCap, BookOpen } from 'lucide-react';
+import { motion } from 'motion/react';
+import { JOURNEY_ENTRIES, type TimelineEntry } from '../data/portfolioData';
+
+const EntryCard: React.FC<{ entry: TimelineEntry; index: number }> = ({ entry, index }) => {
+  const Icon =
+    entry.type === 'experience'
+      ? Briefcase
+      : entry.type === 'college'
+      ? GraduationCap
+      : BookOpen;
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.35, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+      className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <Icon className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true" />
+          <span className="font-mono tabular-nums">{entry.period}</span>
+          <span aria-hidden="true">·</span>
+          <span>{entry.location}</span>
+        </div>
+        <span className="font-mono text-xs font-medium text-blue-600 dark:text-blue-400 tabular-nums">
+          {entry.scoreOrRole}
+        </span>
+      </div>
+
+      <h3 className="mt-3 font-display text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+        {entry.title}
+      </h3>
+      <p className="mt-1 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+        {entry.institution}
+      </p>
+
+      <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {entry.summary}
+      </p>
+
+          {entry.highlights.length > 0 && (
+            <ul className="mt-4 pt-4 border-t border-zinc-200/70 dark:border-zinc-800/70 space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+              {entry.highlights.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span aria-hidden="true" className="text-blue-600 dark:text-blue-400 font-semibold">
+                    —
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+    </motion.article>
+  );
+};
+
+export const JourneySection: React.FC = () => {
+  const experienceEntries = JOURNEY_ENTRIES.filter((e) => e.type === 'experience');
+  const educationEntries = JOURNEY_ENTRIES.filter(
+    (e) => e.type === 'college' || e.type === 'diploma'
+  );
+
+  return (
+    <section id="journey" className="py-16 sm:py-20 border-t border-zinc-200 dark:border-zinc-800">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl pb-8 border-b border-zinc-200 dark:border-zinc-800"
+        >
+          <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+            03. Career &amp; Education
+          </p>
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 text-balance">
+            Full stack experience backed by formal engineering education.
+          </h2>
+        </motion.div>
+
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left Column: Industry Experience + Engineering Philosophy */}
+          <div className="lg:col-span-5 space-y-6">
+            <div>
+              <h3 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-4">
+                Professional Experience
+              </h3>
+              <div className="space-y-5">
+                {experienceEntries.map((entry, idx) => (
+                  <EntryCard key={entry.id} entry={entry} index={idx} />
+                ))}
+              </div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6"
+            >
+              <h4 className="font-display text-lg font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                Engineering Philosophy
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                Focused on secure enterprise applications using Node.js, Express.js, React.js,
+                Next.js, TypeScript, PostgreSQL, MySQL, Redis, AWS, and Docker.
+              </p>
+              <div className="mt-4 pt-4 border-t border-zinc-200/70 dark:border-zinc-800/70 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+                <span>Clean Code</span>
+                <span aria-hidden="true">·</span>
+                <span>API Contracts</span>
+                <span aria-hidden="true">·</span>
+                <span>Dockerized Delivery</span>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right Column: Animated Timeline Spine for Education */}
+          <div className="lg:col-span-7">
+            <h3 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-4">
+              Education &amp; Training
+            </h3>
+            <div className="relative pl-6 sm:pl-8 space-y-5">
+              {/* Vertical Timeline Rail */}
+              <div
+                aria-hidden="true"
+                className="absolute left-2 sm:left-2.5 top-3 bottom-3 w-px bg-zinc-200 dark:bg-zinc-800"
+              />
+              {educationEntries.map((entry, idx) => (
+                <div key={entry.id} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[19px] sm:-left-[25px] top-7 h-2.5 w-2.5 rounded-full border-2 border-blue-600 dark:border-blue-400 bg-[#FAF9F6] dark:bg-[#09090B]"
+                  />
+                  <EntryCard entry={entry} index={idx} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
