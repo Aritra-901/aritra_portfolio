@@ -1,10 +1,14 @@
-import heroPortrait from '../assets/images/hero_aritra_portrait_1795981338051.jpg';
-import bigBrainImage from '../assets/images/project_bigbrain_workspace_1795980921661.jpg';
-import bankingLedgerImage from '../assets/images/project_banking_ledger_1795980923408.jpg';
-import agenticRagImage from '../assets/images/project_agentic_rag_1795980923053.jpg';
-import personalAgentImage from '../assets/images/project_personal_agent_1795980924336.jpg';
+import employeeSelfServiceDashboard from '../assets/images/project_employee_self_service_dashboard.jpg';
+import employeeSelfServiceRequests from '../assets/images/project_employee_self_service_requests.jpg';
+import employeeSelfServiceLogin from '../assets/images/project_employee_self_service_login.jpg';
+import plantGateManagementImage from '../assets/images/project_plant_gate_management.jpg';
+import salesForceDashboard from '../assets/images/project_sales_force_dashboard.jpg';
+import salesForceTracking from '../assets/images/project_sales_force_tracking.jpg';
+import technicalSalesOfficerImage from '../assets/images/project_technical_sales_officer.jpg';
+import blackTigerHomepage from '../assets/images/project_black_tiger_homepage.jpg';
+import blackTigerJananiAi from '../assets/images/project_black_tiger_janani_ai.jpg';
 
-export type SkillCategory = 'all' | 'frontend' | 'backend' | 'tooling';
+export type SkillCategory = 'all' | 'frontend' | 'backend' | 'database' | 'tooling';
 
 export type TechIconKey =
   | 'react'
@@ -45,9 +49,7 @@ export interface ProjectItem {
   kicker: string;
   category: Exclude<ProjectCategory, 'all'>;
   year: string;
-  featured?: boolean;
-  image: string;
-  imageAlt: string;
+  images: { src: string; alt: string }[];
   summary: string;
   architecture: string;
   highlights: string[];
@@ -78,7 +80,7 @@ export const PROFILE = {
   educationSummary: 'Future Institute of Engineering & Management',
   githubUrl: 'https://github.com/Aritra-901',
   linkedinUrl: 'https://www.linkedin.com/in/aritra-sarkar-a29078243',
-  portraitImage: heroPortrait,
+  portraitImage: '/photo.jpg',
   portraitAlt: 'Portrait of Aritra Sarkar, Full Stack Developer',
   headline: 'Building dependable software and efficient workflows.',
   bio: 'Full Stack Developer with nearly 4 years of experience building secure, scalable enterprise applications, with a strong focus on backend engineering. Skilled in Node.js, Express.js, PostgreSQL, and MySQL, with front-end delivery in React.js and Next.js. Experienced in AWS, Docker, and LLM integration.',
@@ -91,9 +93,9 @@ export const PROFILE = {
 };
 
 export const HERO_METRICS = [
-  { value: 'Nearly 4 years', label: 'Full Stack Development' },
-  { value: '4', label: 'Enterprise Systems Delivered' },
-  { value: '2', label: 'Engineering Qualifications' },
+  { count: 4, prefix: 'Nearly ', suffix: ' years', label: 'Full Stack Development' },
+  { count: 10, prefix: '', suffix: '+', label: 'Projects Delivered' },
+  { count: 2, prefix: '', suffix: '', label: 'Engineering Qualifications' },
 ];
 
 export const CORE_SKILLS: SkillItem[] = [
@@ -142,28 +144,28 @@ export const CORE_SKILLS: SkillItem[] = [
   {
     id: 'postgresql',
     name: 'PostgreSQL',
-    category: 'backend',
+    category: 'database',
     role: 'Relational Database',
     summary: 'Relational schemas, transactions, data integrity, and enterprise application storage.',
   },
   {
     id: 'mysql',
     name: 'MySQL',
-    category: 'backend',
+    category: 'database',
     role: 'Relational Database',
     summary: 'Normalized schemas, stored procedures, transactional integrity, and reporting queries.',
   },
   {
     id: 'mongodb',
     name: 'MongoDB',
-    category: 'backend',
+    category: 'database',
     role: 'Document Database',
     summary: 'Document-oriented data storage and application persistence.',
   },
   {
     id: 'redis',
     name: 'Redis',
-    category: 'backend',
+    category: 'database',
     role: 'Caching & Queues',
     summary: 'Fast data access and queue-based background processing.',
   },
@@ -260,9 +262,11 @@ export const PROJECTS: ProjectItem[] = [
     kicker: 'HRMS · Attendance · Employee Experience',
     category: 'fullstack',
     year: '2024 – Present',
-    featured: true,
-    image: bigBrainImage,
-    imageAlt: 'Concept artwork representing an employee self-service and workflow platform',
+    images: [
+      { src: employeeSelfServiceDashboard, alt: 'Employee Self Service dashboard and attendance summary' },
+      { src: employeeSelfServiceRequests, alt: 'Employee Self Service requests and employee services page' },
+      { src: employeeSelfServiceLogin, alt: 'Employee Self Service sign-in page' },
+    ],
     summary: 'A role-based HR platform for attendance regularization, leave, rosters, payslips, travel claims, recruitment, and performance goals.',
     architecture: 'Built with Node.js, Express.js, React.js, PostgreSQL, Prisma, JWT authentication, RBAC, and scheduled jobs. Includes Microsoft 365 user synchronization and scheduled reporting.',
     highlights: [
@@ -278,8 +282,9 @@ export const PROJECTS: ProjectItem[] = [
     kicker: 'Plant Operations · Gate, Weighbridge & Dispatch',
     category: 'fullstack',
     year: '2024 – Present',
-    image: bankingLedgerImage,
-    imageAlt: 'Concept artwork representing a materials and logistics management system',
+    images: [
+      { src: plantGateManagementImage, alt: 'Black Tiger Cement plant gate management sign-in page' },
+    ],
     summary: 'A real-time plant operations system for visitor and truck passes, weighbridge updates, material quality checks, and dispatch tracking.',
     architecture: 'Built with Node.js, Express.js, React.js, MySQL, Sequelize, and WebSockets, with external logistics and invoicing integrations. Packaged for Windows using Electron.',
     highlights: [
@@ -295,8 +300,10 @@ export const PROJECTS: ProjectItem[] = [
     kicker: 'Field Sales · Routes, Claims & Analytics',
     category: 'fullstack',
     year: '2024 – Present',
-    image: agenticRagImage,
-    imageAlt: 'Concept artwork representing a connected field operations and analytics platform',
+    images: [
+      { src: salesForceDashboard, alt: 'Sales Force Automation visits and orders dashboard' },
+      { src: salesForceTracking, alt: 'Sales Force Automation field visit tracking map and history' },
+    ],
     summary: 'A field sales platform for GPS attendance, geofenced visits, journey planning, claims, stock audits, and team analytics.',
     architecture: 'Developed with Node.js, Express.js, React.js, PostgreSQL, and Sequelize, integrating Google Maps, AWS S3, push notifications, and automated reporting.',
     highlights: [
@@ -312,8 +319,9 @@ export const PROJECTS: ProjectItem[] = [
     kicker: 'Dealer Admin · Orders, Ledgers & Background Jobs',
     category: 'backend',
     year: '2024 – Present',
-    image: personalAgentImage,
-    imageAlt: 'Concept artwork representing a dealer administration and order management platform',
+    images: [
+      { src: technicalSalesOfficerImage, alt: 'Technical Sales Officer dealer administration dashboard' },
+    ],
     summary: 'A sales and dealer management platform for orders, ledgers, targets, and field visits, supported by queued background processing.',
     architecture: 'Built with Node.js, Express.js, Next.js, TypeScript, PostgreSQL, Prisma, Redis, AWS SQS/S3, Docker, and Swagger.',
     highlights: [
@@ -329,8 +337,10 @@ export const PROJECTS: ProjectItem[] = [
     kicker: 'Corporate Website · AI Product Assistant',
     category: 'ai',
     year: 'Project',
-    image: agenticRagImage,
-    imageAlt: 'Concept artwork representing an AI-enabled product guidance experience',
+    images: [
+      { src: blackTigerHomepage, alt: 'Black Tiger Cement corporate website homepage' },
+      { src: blackTigerJananiAi, alt: 'Black Tiger Cement JANANI AI product guidance page' },
+    ],
     summary: 'A responsive corporate website with an AI chatbot that helps visitors with product and quantity guidance, plus a cement calculator and installable PWA.',
     architecture: 'Built with React.js, Vite, Tailwind CSS, and Express.js, integrating the Sarvam AI API and progressive web app capabilities.',
     highlights: [

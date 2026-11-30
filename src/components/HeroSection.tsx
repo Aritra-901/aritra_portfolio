@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Download, User } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { FaLinkedinIn } from 'react-icons/fa6';
 import {
   AnimatePresence,
+  animate,
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -24,6 +26,45 @@ const MARQUEE_ITEMS = [
   'AWS EC2 · S3 · SQS · Docker',
   'Sarvam AI & LLM Integration',
 ];
+
+interface CountUpCounterProps {
+  target: number;
+  prefix?: string;
+  suffix?: string;
+}
+
+const CountUpCounter: React.FC<CountUpCounterProps> = ({ target, prefix = '', suffix = '' }) => {
+  const count = useMotionValue(0);
+  const roundedCount = useTransform(count, (value) => Math.round(value));
+  const counterRef = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(counterRef, { once: false });
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!isInView) {
+      count.set(0);
+      return;
+    }
+    if (prefersReducedMotion) {
+      count.set(target);
+      return;
+    }
+
+    const controls = animate(count, target, { duration: 1.4, ease: 'easeOut' });
+    return () => controls.stop();
+  }, [count, isInView, prefersReducedMotion, target]);
+
+  return (
+    <span ref={counterRef}>
+      <span className="sr-only">{`${prefix}${target}${suffix}`}</span>
+      <span aria-hidden="true">
+        {prefix}
+        <motion.span>{roundedCount}</motion.span>
+        {suffix}
+      </span>
+    </span>
+  );
+};
 
 export const HeroSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -61,25 +102,13 @@ export const HeroSection: React.FC = () => {
           {/* Left Column: Editorial Typographic Hierarchy */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 flex flex-col justify-between py-2"
           >
             <div>
               {/* Clean Unboxed Kicker */}
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: 0.04 }}
-                className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400"
-              >
-                <span>{PROFILE.location}</span>
-                <span aria-hidden="true">·</span>
-                <span>{PROFILE.currentRole}</span>
-                <span aria-hidden="true">·</span>
-                <span>{PROFILE.educationSummary}</span>
-              </motion.div>
-
               {/* Stylish Display Headline with Animated Accent Sweep */}
               <motion.h1
                 initial={{ opacity: 0, y: 12 }}
@@ -129,53 +158,58 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.26 }}
-              className="mt-8 flex flex-wrap items-center gap-3"
+              className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             >
-              <a
-                href="#projects"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-zinc-950 text-sm font-semibold transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
-              >
-                <span>View Projects</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+              <div className="flex items-center gap-2 sm:gap-3">
+                <a
+                  href="#projects"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-zinc-950 text-sm font-semibold transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 sm:px-6"
+                >
+                  <span>Explore Work</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
 
-              <a
-                href="/Aritra-Sarkar-CV.pdf"
-                download="Aritra-Sarkar-CV.pdf"
-                title="Download Aritra Sarkar's CV"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-100 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Download CV</span>
-              </a>
+                <a
+                  href="/Aritra-Sarkar-CV.pdf"
+                  download="Aritra-Sarkar-CV.pdf"
+                  title="Download Aritra Sarkar's CV"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-100 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:px-5"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span>Download CV</span>
+                </a>
+              </div>
 
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                title="LinkedIn"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-              >
-                <FaLinkedinIn className="h-5 w-5" aria-hidden="true" />
-              </a>
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile"
-                title="GitHub"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 hover:text-zinc-950 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-              >
-                <SiGithub className="h-5 w-5" aria-hidden="true" />
-              </a>
+              <div className="flex items-center gap-3">
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  title="LinkedIn"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                >
+                  <FaLinkedinIn className="h-5 w-5" aria-hidden="true" />
+                </a>
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  title="GitHub"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 hover:text-zinc-950 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                >
+                  <SiGithub className="h-5 w-5" aria-hidden="true" />
+                </a>
+              </div>
             </motion.div>
           </motion.div>
 
           {/* Right Column: Interactive portrait */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false }}
             transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex lg:items-center lg:justify-center"
             style={{ perspective: 1100 }}
@@ -426,14 +460,18 @@ export const HeroSection: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 border-t border-b border-zinc-200 dark:border-zinc-800 py-6"
         >
           {HERO_METRICS.map((metric) => (
             <div key={metric.label} className="space-y-1">
               <div className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 tabular-nums">
-                {metric.value}
+                <CountUpCounter
+                  target={metric.count}
+                  prefix={metric.prefix}
+                  suffix={metric.suffix}
+                />
               </div>
               <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">{metric.label}</div>
             </div>

@@ -4,12 +4,14 @@ import { motion } from 'motion/react';
 import { PROFILE } from '../data/portfolioData';
 
 export const ContactSection: React.FC = () => {
-  const [name, setName] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState('');
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -22,30 +24,106 @@ export const ContactSection: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!name.trim() || !senderEmail.trim() || !subject.trim() || !message.trim()) {
-      setError('Please enter your name, email address, subject, and message before sending.');
+
+    const formData = new FormData(e.currentTarget);
+    const submittedFields = {
+      firstName: String(formData.get('firstName') ?? '').trim(),
+      lastName: String(formData.get('lastName') ?? '').trim(),
+      email: String(formData.get('email') ?? '').trim(),
+      subject: String(formData.get('subject') ?? '').trim(),
+      message: String(formData.get('message') ?? '').trim(),
+    };
+
+    setFirstName(submittedFields.firstName);
+    setLastName(submittedFields.lastName);
+    setSenderEmail(submittedFields.email);
+    setSubject(submittedFields.subject);
+    setMessage(submittedFields.message);
+
+    const missingFields = [
+      ['First Name', submittedFields.firstName],
+      ['Last Name', submittedFields.lastName],
+      ['Email Address', submittedFields.email],
+      ['Subject', submittedFields.subject],
+      ['Message', submittedFields.message],
+    ]
+      .filter(([, value]) => !value)
+      .map(([label]) => label);
+
+    if (missingFields.length > 0) {
+      setError(`Please complete: ${missingFields.join(', ')}.`);
       return;
     }
 
     setError('');
-    setSubmitted(true);
+    setIsSending(true);
 
-    const emailSubject = encodeURIComponent(subject.trim());
-    const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${senderEmail.trim()}\nSubject: ${subject.trim()}\n\n${message.trim()}`
-    );
-    window.location.href = `mailto:${PROFILE.email}?subject=${emailSubject}&body=${body}`;
-  };
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: submittedFields.firstName,
+          lastName: submittedFields.lastName,
+          email: submittedFields.email,
+          subject: submittedFields.subject,
+          message: submittedFields.message,
+        }),
+      });
+      const responseText = await response.text();
+      let result: unknown = null;
+      if (responseText.trim()) {
+        try {
+          result = JSON.parse(responseText);
+        } catch {
+          result = null;
+        }
+      }
 
-  const handleReset = () => {
-    setName('');
-    setSenderEmail('');
-    setSubject('');
-    setMessage('');
-    setError('');
-    setSubmitted(false);
+      const apiError =
+        typeof result === 'object' &&
+        result !== null &&
+        'error' in result &&
+        typeof result.error === 'string'
+          ? result.error
+          : null;
+
+      if (!response.ok) {
+        throw new Error(
+          apiError ??
+            `The server returned an unexpected response (HTTP ${response.status}). Please try again.`
+        );
+      }
+
+      if (
+        typeof result !== 'object' ||
+        result === null ||
+        !('ok' in result) ||
+        result.ok !== true
+      ) {
+        throw new Error(
+          apiError ??
+            'The server response was incomplete, so delivery could not be confirmed. Please try again.'
+        );
+      }
+
+      setFirstName('');
+      setLastName('');
+      setSenderEmail('');
+      setSubject('');
+      setMessage('');
+      setSubmissionStatus('Message sent.');
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : 'Your message could not be sent. Please try again.'
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -56,7 +134,7 @@ export const ContactSection: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
@@ -142,69 +220,70 @@ export const ContactSection: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 sm:p-8">
-              {submitted ? (
-                <div className="py-6 space-y-4">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400">
-                    <Check className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-display text-2xl font-bold text-zinc-950 dark:text-zinc-50">
-                    Email draft prepared
-                  </h3>
-                  <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-                    Your default email client should open with your message addressed to{' '}
-                    <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
-                      {PROFILE.email}
-                    </span>
-                    . You can also copy the address directly on the left.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="inline-flex items-center justify-center min-h-[42px] px-5 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-                  >
-                    Compose Another Message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              {submissionStatus && (
+                <p role="status" className="mb-4 text-sm font-medium text-emerald-600 dark:text-emerald-400">
+                  {submissionStatus}
+                </p>
+              )}
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label
-                        htmlFor="contact-name"
+                        htmlFor="contact-first-name"
                         className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5"
                       >
-                        Your Name
+                        First Name
                       </label>
                       <input
-                        id="contact-name"
+                        id="contact-first-name"
+                        name="firstName"
                         type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Jane Doe"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        placeholder="Jane"
                         className="w-full min-h-[44px] rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[#FAF9F6] dark:bg-zinc-950 px-3.5 py-2 text-sm text-zinc-950 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-600"
                       />
                     </div>
                     <div>
                       <label
-                        htmlFor="contact-email"
+                        htmlFor="contact-last-name"
                         className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5"
                       >
-                        Email Address
+                        Last Name
                       </label>
                       <input
-                        id="contact-email"
-                        type="email"
-                        value={senderEmail}
-                        onChange={(e) => setSenderEmail(e.target.value)}
-                        placeholder="you@company.com"
+                        id="contact-last-name"
+                        name="lastName"
+                        type="text"
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        placeholder="Doe"
                         className="w-full min-h-[44px] rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[#FAF9F6] dark:bg-zinc-950 px-3.5 py-2 text-sm text-zinc-950 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-600"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5"
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      value={senderEmail}
+                      onChange={(e) => setSenderEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="w-full min-h-[44px] rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[#FAF9F6] dark:bg-zinc-950 px-3.5 py-2 text-sm text-zinc-950 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    />
                   </div>
 
                   <div>
@@ -216,6 +295,7 @@ export const ContactSection: React.FC = () => {
                     </label>
                     <input
                       id="contact-subject"
+                      name="subject"
                       type="text"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
@@ -233,6 +313,7 @@ export const ContactSection: React.FC = () => {
                     </label>
                     <textarea
                       id="contact-message"
+                      name="message"
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
@@ -253,14 +334,14 @@ export const ContactSection: React.FC = () => {
                   <div className="flex items-center justify-end">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-zinc-950 text-sm font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                      disabled={isSending}
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-zinc-950 text-sm font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-wait disabled:opacity-60"
                     >
-                      <Send className="w-4 h-4" aria-hidden="true" />
-                      <span>Send Message</span>
+                      {!isSending && <Send className="w-4 h-4" aria-hidden="true" />}
+                      <span>{isSending ? 'Sending...' : 'Send Message'}</span>
                     </button>
                   </div>
-                </form>
-              )}
+              </form>
             </div>
           </motion.div>
         </div>

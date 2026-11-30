@@ -27,6 +27,15 @@
   }
 }
 
+@keyframes skill-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 @keyframes caret-blink {
   0%, 49% {
     opacity: 1;
@@ -44,14 +53,55 @@
   animation-play-state: paused;
 }
 
+.skill-marquee-mask {
+  overflow: hidden;
+}
+
+.skill-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: skill-marquee-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.skill-marquee-reverse {
+  animation-direction: reverse;
+}
+
+.skill-marquee-mask:hover .skill-marquee-track {
+  animation-play-state: paused;
+}
+
+.skill-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-right: clamp(1.5rem, 3vw, 3rem);
+}
+
 .animate-caret {
   animation: caret-blink 1s steps(1, end) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .skill-marquee-track {
     animation: none;
   }
+
+  .skill-marquee-mask {
+    overflow-x: auto;
+  }
+
+  .skill-marquee-track {
+    width: max-content;
+  }
+
+  .skill-marquee-group:nth-child(2) {
+    display: none;
+  }
+
   .animate-caret {
     animation: none;
   }
