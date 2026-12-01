@@ -1,25 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { Braces, ChevronRight } from 'lucide-react';
 
 interface TypewriterRoleProps {
   phrases: string[];
 }
 
 export const TypewriterRole: React.FC<TypewriterRoleProps> = ({ phrases }) => {
-  const prefersReducedMotion = useReducedMotion();
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [displayed, setDisplayed] = useState(
-    prefersReducedMotion ? phrases[0] : phrases[0]?.slice(0, 1) ?? ''
-  );
+  const [displayed, setDisplayed] = useState(phrases[0]?.slice(0, 1) ?? '');
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setDisplayed(phrases[phraseIndex] ?? phrases[0]);
-      return;
-    }
-
     const currentPhrase = phrases[phraseIndex] ?? '';
     let timeoutId: number;
 
@@ -46,13 +37,13 @@ export const TypewriterRole: React.FC<TypewriterRoleProps> = ({ phrases }) => {
     }
 
     return () => window.clearTimeout(timeoutId);
-  }, [displayed, isDeleting, phraseIndex, phrases, prefersReducedMotion]);
+  }, [displayed, isDeleting, phraseIndex, phrases]);
 
   const handleCycleNext = () => {
     setIsDeleting(false);
     const nextIdx = (phraseIndex + 1) % phrases.length;
     setPhraseIndex(nextIdx);
-    setDisplayed(prefersReducedMotion ? phrases[nextIdx] : phrases[nextIdx]?.slice(0, 1) ?? '');
+    setDisplayed(phrases[nextIdx]?.slice(0, 1) ?? '');
   };
 
   const currentPhrase = phrases[phraseIndex] ?? '';
@@ -60,45 +51,50 @@ export const TypewriterRole: React.FC<TypewriterRoleProps> = ({ phrases }) => {
 
   return (
     <div
-      className="relative overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 px-4 py-3.5 max-w-xl"
+      className="w-full max-w-xl rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/80 sm:p-5"
       aria-live="polite"
     >
       <div className="flex items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-sm sm:text-[15px] text-zinc-700 dark:text-zinc-300 min-w-0">
-          <span className="text-blue-600 dark:text-blue-400 font-semibold select-none">role</span>
-          <span className="text-zinc-400 dark:text-zinc-600 select-none">=</span>
-          <span className="inline-flex items-center min-h-[1.75rem] min-w-0">
-            <span className="text-zinc-950 dark:text-zinc-50 font-medium tracking-tight truncate">
-              &ldquo;{displayed}&rdquo;
-            </span>
-            <motion.span
-              aria-hidden="true"
-              className="ml-1 inline-block w-[2.5px] h-5 bg-blue-600 dark:bg-blue-400 rounded-xs animate-caret shrink-0"
-              transition={{ duration: 0.12 }}
-            />
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-400">
+            <Braces className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 sm:text-xs">
+            Engineering focus
           </span>
         </div>
 
         <button
           type="button"
           onClick={handleCycleNext}
-          title="Next engineering role"
+          title="Show next engineering focus"
           aria-label="Cycle to next engineering role"
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shrink-0 cursor-pointer"
+          className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 text-xs font-medium text-zinc-600 transition-colors hover:border-blue-300 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-blue-500 dark:hover:text-blue-400 sm:px-3"
         >
-          <span className="tabular-nums">
-            0{phraseIndex + 1}/0{phrases.length}
+          <span className="font-mono tabular-nums">
+            {String(phraseIndex + 1).padStart(2, '0')}/{String(phrases.length).padStart(2, '0')}
           </span>
-          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
-      {/* Subtle typing progress hairline */}
-      <div className="mt-2.5 h-[2px] w-full bg-zinc-100 dark:bg-zinc-800/80 rounded-full overflow-hidden">
-        <motion.div
-          className="h-full bg-blue-600 dark:bg-blue-400 origin-left"
-          animate={{ scaleX: progress }}
-          transition={{ duration: 0.12, ease: 'easeOut' }}
+      <div className="mt-4 flex min-h-10 flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span className="break-words font-display text-lg font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-xl">
+          {displayed}
+        </span>
+        <span
+          aria-hidden="true"
+          className="inline-block h-5 w-[2.5px] shrink-0 animate-caret rounded-xs bg-blue-600 dark:bg-blue-400"
+        />
+      </div>
+
+      <div
+        className="mt-3 h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800"
+        aria-hidden="true"
+      >
+        <span
+          className="block h-full rounded-full bg-blue-600 transition-[width] duration-100 dark:bg-blue-400"
+          style={{ width: `${progress * 100}%` }}
         />
       </div>
     </div>
