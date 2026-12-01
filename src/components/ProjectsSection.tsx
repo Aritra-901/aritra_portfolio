@@ -101,7 +101,7 @@ export const ProjectsSection: React.FC = () => {
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="flex w-full max-w-full flex-nowrap items-center gap-x-3 overflow-x-auto border-b border-zinc-200 dark:border-zinc-800 sm:gap-x-4 xl:w-auto xl:shrink-0"
+            className="flex w-full max-w-full flex-wrap items-center gap-x-3 gap-y-3 border-b border-zinc-200 dark:border-zinc-800 sm:flex-nowrap sm:gap-x-4 sm:gap-y-0 sm:overflow-x-auto xl:w-auto xl:shrink-0"
           >
             {PROJECT_FILTERS.map((tab) => {
               const isActive = filter === tab.id;

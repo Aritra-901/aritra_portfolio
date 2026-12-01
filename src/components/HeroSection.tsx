@@ -114,13 +114,12 @@ export const HeroSection: React.FC = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-4 font-display font-bold tracking-tight text-zinc-950 dark:text-zinc-50 text-balance leading-[1.06]"
-                style={{ fontSize: 'clamp(2.35rem, 4.3vw, 3.85rem)' }}
+                className="mt-4 font-display text-[clamp(1.4rem,7vw,2.25rem)] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 text-balance leading-[1.06] sm:text-[clamp(2.35rem,4.3vw,3.85rem)]"
               >
                 Building scalable applications &amp;{' '}
-                <span className="relative inline-block">
+                <span className="relative inline-block whitespace-nowrap">
                   <span className="relative z-10 text-blue-600 dark:text-blue-400">
-                    efficient workflows
+                    efficient workflows.
                   </span>
                   <motion.span
                     aria-hidden="true"
@@ -129,7 +128,7 @@ export const HeroSection: React.FC = () => {
                     transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     className="absolute left-0 bottom-1 h-2.5 w-full bg-blue-600/12 dark:bg-blue-400/15 origin-left rounded-xs"
                   />
-                </span>.
+                </span>
               </motion.h1>
 
               {/* Animated Typewriter Role Strip */}
