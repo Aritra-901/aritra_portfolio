@@ -129,14 +129,14 @@ export const ContactSection: React.FC = () => {
   return (
     <section id="contact" className="py-16 sm:py-20 border-t border-zinc-200 dark:border-zinc-800">
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 2xl:px-12">
-        <div className="grid grid-cols-1 items-start gap-10 xl:grid-cols-12 xl:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Direct Details & Links */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="xl:col-span-5"
+            className="lg:col-span-5"
           >
             <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
               04. Get in Touch
@@ -222,7 +222,7 @@ export const ContactSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="xl:col-span-7"
+            className="lg:col-span-7"
           >
             <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 sm:p-8">
               {submissionStatus && (

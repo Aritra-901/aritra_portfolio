@@ -98,14 +98,14 @@ export const HeroSection: React.FC = () => {
     <section id="about" className="pt-8 sm:pt-12 lg:pt-14 pb-10">
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 2xl:px-12">
         {/* Split-Screen Hero */}
-        <div className="grid grid-cols-1 items-stretch gap-8 xl:grid-cols-12 xl:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* Left Column: Editorial Typographic Hierarchy */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-between py-2 xl:col-span-7"
+            className="lg:col-span-7 flex flex-col justify-between py-2"
           >
             <div>
               {/* Clean Unboxed Kicker */}
@@ -211,7 +211,7 @@ export const HeroSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false }}
             transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="flex xl:col-span-5 xl:items-center xl:justify-center"
+            className="lg:col-span-5 flex lg:items-center lg:justify-center"
             style={{ perspective: 1100 }}
           >
             <motion.div

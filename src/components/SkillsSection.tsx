@@ -111,7 +111,7 @@ export const SkillsSection: React.FC = () => {
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col justify-between gap-6 border-b border-zinc-200 pb-8 dark:border-zinc-800 md:flex-row md:items-end"
         >
-          <div className="min-w-0 max-w-2xl">
+          <div className="max-w-2xl">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
               01. Technical Skills
             </p>
@@ -126,7 +126,7 @@ export const SkillsSection: React.FC = () => {
           <div
             role="tablist"
             aria-label="Filter skills by category"
-            className="flex max-w-full min-w-0 flex-nowrap items-center gap-x-4 overflow-x-auto overscroll-x-contain self-start border-b border-zinc-200 pb-1 dark:border-zinc-800 sm:gap-x-6 md:max-w-[58%] md:self-auto"
+            className="flex flex-wrap items-center gap-x-6 gap-y-3 self-start border-b border-zinc-200 dark:border-zinc-800 md:self-auto"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.id;
@@ -142,7 +142,7 @@ export const SkillsSection: React.FC = () => {
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(tab.id)}
                   aria-label={`${tab.label} skills, ${skillCount} total`}
-                  className={`relative inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap pb-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                  className={`relative inline-flex cursor-pointer items-center gap-2 whitespace-nowrap pb-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                     isActive
                       ? 'text-blue-700 dark:text-blue-300'
                       : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'

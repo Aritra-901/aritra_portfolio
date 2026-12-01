@@ -76,3 +76,9 @@
   animation: caret-blink 1s steps(1, end) infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-caret {
+    animation: none;
+  }
+}
+
