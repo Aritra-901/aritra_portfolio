@@ -85,7 +85,6 @@ export const PROFILE = {
   headline: 'Building dependable software and efficient workflows.',
   bio: 'Full Stack Developer with nearly 4 years of experience building secure, scalable enterprise applications, with a strong focus on backend engineering. Skilled in Node.js, Express.js, PostgreSQL, and MySQL, with front-end delivery in React.js and Next.js. Experienced in AWS, Docker, and LLM integration.',
   typewriterRoles: [
-    'Full Stack Developer',
     'Node.js · React.js · Next.js',
     'Enterprise Backend Engineer',
     'AI & LLM Integration Developer',
