@@ -77,53 +77,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .animate-marquee > div {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    white-space: normal;
-  }
-
-  .animate-marquee > div:nth-child(2) {
-    display: none;
-  }
-
-  .skill-marquee-mask {
-    overflow: visible;
-  }
-
-  .skill-marquee-track {
-    display: block;
-    width: 100%;
-    animation: none;
-  }
-
-  .skill-marquee-group {
-    width: 100%;
-    flex-wrap: wrap;
-    padding-right: 0;
-  }
-
-  .skill-marquee-group > div {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-
-  .skill-marquee-group > div > div {
-    flex-wrap: wrap;
-  }
-
-  .skill-marquee-group:nth-child(2) {
-    display: none;
-  }
-
   .animate-caret {
     animation: none;
   }
