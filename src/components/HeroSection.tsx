@@ -115,7 +115,7 @@ export const HeroSection: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="mt-4 font-display font-bold tracking-tight text-zinc-950 dark:text-zinc-50 text-balance leading-[1.06]"
-                style={{ fontSize: 'clamp(1.5rem, calc(2.8vw + 16px), 3.85rem)' }}
+                style={{ fontSize: 'clamp(1.5rem, calc(2.8vw + 18px), 3.85rem)' }}
               >
                 Building scalable applications &amp;{' '}
                 <span className="relative inline-block whitespace-nowrap">
