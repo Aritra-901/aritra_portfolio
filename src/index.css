@@ -49,10 +49,6 @@
   animation: marquee-scroll 34s linear infinite;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
 .skill-marquee-mask {
   overflow: hidden;
 }
@@ -68,10 +64,6 @@
   animation-direction: reverse;
 }
 
-.skill-marquee-mask:hover .skill-marquee-track {
-  animation-play-state: paused;
-}
-
 .skill-marquee-group {
   display: flex;
   flex-shrink: 0;
@@ -85,17 +77,47 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .skill-marquee-track {
+  .animate-marquee {
     animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .animate-marquee > div {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+  }
+
+  .animate-marquee > div:nth-child(2) {
+    display: none;
   }
 
   .skill-marquee-mask {
-    overflow-x: auto;
+    overflow: visible;
   }
 
   .skill-marquee-track {
-    width: max-content;
+    display: block;
+    width: 100%;
+    animation: none;
+  }
+
+  .skill-marquee-group {
+    width: 100%;
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+
+  .skill-marquee-group > div {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .skill-marquee-group > div > div {
+    flex-wrap: wrap;
   }
 
   .skill-marquee-group:nth-child(2) {
